@@ -96,7 +96,6 @@ async function buildPacks() {
     'talent',
     'criticalInjury',
     'anchor',
-    'darkSecret',
     'upgrade',
     'location',
     'informationCard',

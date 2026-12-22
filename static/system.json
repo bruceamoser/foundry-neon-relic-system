@@ -2,7 +2,7 @@
   "id": "neon-relic",
   "title": "Neon Relic",
   "description": "An occult investigation TTRPG set in an alternate 1980s, built on the Year Zero Engine.",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "manifest": "https://github.com/bruceamoser/foundry-neon-relic-system/releases/latest/download/system.json",
   "download": "https://github.com/bruceamoser/foundry-neon-relic-system/releases/latest/download/neon-relic.zip",
   "compatibility": {
@@ -99,13 +99,6 @@
       "system": "neon-relic"
     },
     {
-      "name": "dark-secrets",
-      "label": "Dark Secrets",
-      "path": "packs/dark-secrets",
-      "type": "Item",
-      "system": "neon-relic"
-    },
-    {
       "name": "npcs",
       "label": "NPCs & Entities",
       "path": "packs/npcs",
@@ -187,7 +180,6 @@
         "artifacts",
         "talents",
         "critical-injuries",
-        "dark-secrets",
         "hq-upgrades",
         "npcs",
         "faction-operatives",

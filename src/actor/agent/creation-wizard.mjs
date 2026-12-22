@@ -24,7 +24,7 @@ const STEPS = [
   { id: 'attributes', label: 'NEONRELIC.Wizard.Attributes.Title', icon: 'fa-solid fa-chart-bar' },
   { id: 'skills', label: 'NEONRELIC.Wizard.Skills.Title', icon: 'fa-solid fa-cogs' },
   { id: 'talents', label: 'NEONRELIC.Wizard.Talents.Title', icon: 'fa-solid fa-bolt' },
-  { id: 'anchorsecret', label: 'NEONRELIC.Wizard.AnchorSecret.Title', icon: 'fa-solid fa-anchor' },
+  { id: 'anchor', label: 'NEONRELIC.Wizard.Anchor.Title', icon: 'fa-solid fa-anchor' },
   { id: 'summary', label: 'NEONRELIC.Wizard.Summary.Title', icon: 'fa-solid fa-clipboard-check' },
 ];
 
@@ -70,10 +70,6 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       rollAnchor: CreationWizard.#onRollAnchor,
       customAnchor: CreationWizard.#onCustomAnchor,
       removeAnchor: CreationWizard.#onRemoveItem,
-      openDarkSecretCompendium: CreationWizard.#onOpenDarkSecretCompendium,
-      customDarkSecret: CreationWizard.#onCustomDarkSecret,
-      rollDarkSecret: CreationWizard.#onRollDarkSecret,
-      removeDarkSecret: CreationWizard.#onRemoveItem,
       viewItem: CreationWizard.#onViewItem,
       viewCompendiumItem: CreationWizard.#onViewCompendiumItem,
       adjustWizardAttribute: CreationWizard.#onAdjustWizardAttribute,
@@ -95,7 +91,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   };
 
   /**
-   * Allow drag-drop for the wizard (e.g. dropping talents and dark secrets).
+   * Allow drag-drop for the wizard (e.g. dropping talents).
    * @override
    */
   _canDragDrop(_selector) {
@@ -352,9 +348,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         break;
       }
 
-      case 'anchorsecret': {
+      case 'anchor': {
         context.anchor = this.actor.items.find(i => i.type === 'anchor') ?? null;
-        context.darkSecret = this.actor.items.find(i => i.type === 'darkSecret') ?? null;
         break;
       }
 
@@ -367,7 +362,6 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
         context.summarySubUnit = system.subUnit || '';
         context.summarySpecialty = system.specialty || '';
         context.summaryAnchor = this.actor.items.find(i => i.type === 'anchor')?.name ?? '';
-        context.summaryDarkSecret = this.actor.items.find(i => i.type === 'darkSecret')?.name ?? '';
         context.summaryTalents = this.actor.items.filter(i => i.type === 'talent').map(t => t.name);
         context.summaryKeySkill = sub?.system.keySkill ?? '';
         context.summaryAttributes = Object.entries(CONFIG.NEON_RELIC.attributes).map(([key, label]) => ({
@@ -658,10 +652,6 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       ui.notifications.warn(loc('AnchorRequired'));
       return;
     }
-    if (!actor.items.some(i => i.type === 'darkSecret')) {
-      ui.notifications.warn(loc('DarkSecretRequired'));
-      return;
-    }
 
     // ── Resolve subdivision for gear references ─────────────────
     const subPack = game.packs.get('neon-relic.subdivisions');
@@ -808,7 +798,7 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onRollAnchor(_event, _target) {
     // Prevent duplicates
     if (this.actor.items.find(i => i.type === 'anchor')) {
-      ui.notifications.warn(game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.AnchorExists'));
+      ui.notifications.warn(game.i18n.localize('NEONRELIC.Wizard.Anchor.AnchorExists'));
       return;
     }
     const pack = game.packs.get('neon-relic.roll-tables');
@@ -850,8 +840,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
    */
   static async #onCustomAnchor(_event, _target) {
     const name = await foundry.applications.api.DialogV2.prompt({
-      window: { title: game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.AnchorLabel') },
-      content: `<input type="text" name="name" placeholder="${game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.AnchorName')}" autofocus />`,
+      window: { title: game.i18n.localize('NEONRELIC.Wizard.Anchor.AnchorLabel') },
+      content: `<input type="text" name="name" placeholder="${game.i18n.localize('NEONRELIC.Wizard.Anchor.AnchorName')}" autofocus />`,
       ok: {
         callback: (event, button) => button.form.elements.name.value,
       },
@@ -869,70 +859,8 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
-   * Open the dark secrets compendium.
-   */
-  static async #onOpenDarkSecretCompendium(_event, _target) {
-    const pack = game.packs.get('neon-relic.dark-secrets');
-    if (pack) pack.render(true);
-  }
-
-  /**
-   * Roll a random dark secret from the compendium.
-   */
-  static async #onRollDarkSecret(_event, _target) {
-    // Prevent duplicates
-    if (this.actor.items.find(i => i.type === 'darkSecret')) {
-      ui.notifications.warn(game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.DarkSecretExists'));
-      return;
-    }
-    const pack = game.packs.get('neon-relic.dark-secrets');
-    if (!pack) {
-      ui.notifications.warn('Dark Secrets compendium not found.');
-      return;
-    }
-    await pack.getIndex();
-    const docs = await pack.getDocuments();
-    if (!docs.length) {
-      ui.notifications.warn('No dark secrets found in compendium.');
-      return;
-    }
-    const roll = Math.floor(Math.random() * docs.length);
-    const entry = docs[roll];
-    await this.actor.createEmbeddedDocuments('Item', [entry.toObject()]);
-    this.render();
-  }
-
-  /**
-   * Create a custom dark secret with a dialog prompt.
-   */
-  static async #onCustomDarkSecret(_event, _target) {
-    // Prevent duplicates
-    if (this.actor.items.find(i => i.type === 'darkSecret')) {
-      ui.notifications.warn(game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.DarkSecretExists'));
-      return;
-    }
-    const name = await foundry.applications.api.DialogV2.prompt({
-      window: { title: game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.DarkSecretLabel') },
-      content: `<input type="text" name="name" placeholder="${game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.DarkSecretName')}" autofocus />`,
-      ok: {
-        callback: (event, button) => button.form.elements.name.value,
-      },
-    });
-    if (name) {
-      await this.actor.createEmbeddedDocuments('Item', [
-        {
-          name,
-          type: 'darkSecret',
-          system: { description: '', xpTrigger: 'Did your Dark Secret complicate the mission?' },
-        },
-      ]);
-      this.render();
-    }
-  }
-
-  /**
    * Handle drag-and-drop onto the wizard.
-   * Accepts darkSecret and talent items from compendiums.
+   * Accepts talent items from compendiums.
    * @param {DragEvent} event
    * @override
    */
@@ -948,17 +876,6 @@ export class CreationWizard extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const item = await fromUuid(data.uuid);
     if (!item) return;
-
-    if (item.type === 'darkSecret') {
-      // Prevent duplicates
-      if (this.actor.items.find(i => i.type === 'darkSecret')) {
-        ui.notifications.warn(game.i18n.localize('NEONRELIC.Wizard.AnchorSecret.DarkSecretExists'));
-        return;
-      }
-      await this.actor.createEmbeddedDocuments('Item', [item.toObject()]);
-      this.render();
-      return;
-    }
 
     if (item.type === 'talent') {
       // Determine target slot from drop zone

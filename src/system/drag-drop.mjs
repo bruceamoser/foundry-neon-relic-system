@@ -17,7 +17,7 @@ export async function handleItemDrop(actor, data) {
 
   // Validate item type restrictions per actor type
   const restrictions = {
-    agent: ['weapon', 'armor', 'gear', 'consumable', 'artifact', 'talent', 'criticalInjury', 'anchor', 'darkSecret'],
+    agent: ['weapon', 'armor', 'gear', 'consumable', 'artifact', 'talent', 'criticalInjury', 'anchor'],
     npc: ['weapon', 'armor', 'gear', 'consumable', 'artifact', 'talent', 'criticalInjury'],
     mob: ['weapon', 'armor', 'gear'],
     vehicle: ['weapon', 'gear', 'upgrade'],

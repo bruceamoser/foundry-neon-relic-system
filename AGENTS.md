@@ -38,9 +38,11 @@ This file provides guidance to agents when working with code in this repository.
 - **Data models:** `foundry.abstract.TypeDataModel` classes (no legacy `template.json`)
 - **Dice library:** `yzur` bundled locally in `src/lib/`
 - **Actor types:** agent, npc, mob, vehicle, headquarters
-- **Item types:** weapon, armor, gear, consumable, artifact, talent, criticalInjury, anchor, darkSecret, upgrade, location, informationCard, subdivision
+- **Item types:** weapon, armor, gear, consumable, artifact, talent, criticalInjury, anchor, upgrade, location, informationCard, subdivision
 - **Internationalization:** YAML source (`src/lang/en.yaml`) → JSON via gulp. Locale keys use dot-path format: `NEONRELIC.Section.Key`
 - **Actions:** ApplicationV2 `data-action` attributes dispatch to sheet-level `DEFAULT_OPTIONS.actions` handlers. Actions work across all tabs — no per-part wiring needed.
+
+Existing worlds may contain an archived note subtype that is accepted only during migration.
 
 ## Issue Workflow
 

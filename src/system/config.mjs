@@ -125,7 +125,6 @@ NEON_RELIC.itemTypes = [
   'talent',
   'criticalInjury',
   'anchor',
-  'darkSecret',
   'upgrade',
   'location',
   'subdivision',

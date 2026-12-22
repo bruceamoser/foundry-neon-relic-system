@@ -25,7 +25,7 @@ import {
   TalentDataModel,
   CriticalInjuryDataModel,
   AnchorDataModel,
-  DarkSecretDataModel,
+  LegacyNoteDataModel,
   UpgradeDataModel,
   LocationDataModel,
   InformationCardDataModel,
@@ -92,7 +92,7 @@ Hooks.once('init', () => {
   CONFIG.Item.dataModels.talent = TalentDataModel;
   CONFIG.Item.dataModels.criticalInjury = CriticalInjuryDataModel;
   CONFIG.Item.dataModels.anchor = AnchorDataModel;
-  CONFIG.Item.dataModels.darkSecret = DarkSecretDataModel;
+  CONFIG.Item.dataModels.darkSecret = LegacyNoteDataModel;
   CONFIG.Item.dataModels.upgrade = UpgradeDataModel;
   CONFIG.Item.dataModels.location = LocationDataModel;
   CONFIG.Item.dataModels.informationCard = InformationCardDataModel;

@@ -6,12 +6,17 @@ import { ITEM_DEFAULT_ICONS, isGenericIcon } from './item-icons.mjs';
  */
 
 /** Current system data version */
-const CURRENT_VERSION = '0.11.2';
+const CURRENT_VERSION = '0.12.2';
 
 /**
  * Migration registry — each entry runs once when upgrading past its version.
  */
 const MIGRATIONS = [
+  {
+    version: '0.12.2',
+    title: 'Archive retired character notes and update the Confessor',
+    migrate: archiveRetiredNotes,
+  },
   {
     version: '0.9.4',
     title: 'Reveal information cards by default',
@@ -110,11 +115,76 @@ const MIGRATIONS = [
 ];
 
 /**
+ * Keep a GM-only copy of retired items before removing them from a world.
+ * Include synthetic actors so unlinked tokens retain their original notes.
+ */
+export async function archiveRetiredNotes() {
+  const actors = [...(game.actors ?? [])];
+  for (const scene of game.scenes ?? []) {
+    for (const token of scene.tokens) {
+      if (!token.actorLink && token.actor) actors.push(token.actor);
+    }
+  }
+  const items = new Map();
+  for (const item of game.items ?? []) items.set(item.uuid, item);
+  for (const actor of actors) {
+    for (const item of actor.items) items.set(item.uuid, item);
+  }
+  const retired = [...items.values()].filter(item => item.type === 'darkSecret');
+  if (retired.length) {
+    let archive = game.journal.find(j => j.getFlag('neon-relic', 'retiredNotesArchive') === true);
+    const records = new Map(
+      (archive?.getFlag('neon-relic', 'retiredNotes') ?? []).map(record => [record.uuid, record]),
+    );
+    for (const item of retired) {
+      records.set(item.uuid, { uuid: item.uuid, item: item.toObject() });
+    }
+    const backup = [...records.values()];
+    if (archive) {
+      await archive.setFlag('neon-relic', 'retiredNotes', backup);
+    } else {
+      archive = await foundry.documents.JournalEntry.create({
+        name: 'Archived character notes',
+        ownership: { default: CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE },
+        flags: { 'neon-relic': { retiredNotesArchive: true, retiredNotes: backup } },
+        pages: [
+          {
+            name: 'Archive',
+            type: 'text',
+            text: {
+              content: '<p>Original character notes are preserved in this journal’s exported JSON.</p>',
+              format: 1,
+            },
+          },
+        ],
+      });
+    }
+    const saved = archive?.getFlag('neon-relic', 'retiredNotes') ?? [];
+    if (retired.some(item => !saved.some(record => record.uuid === item.uuid))) {
+      throw new Error('Unable to preserve retired character notes.');
+    }
+    for (const item of retired) await item.delete();
+  }
+
+  // Existing copies of this talent may predate the corrected compendium text.
+  for (const item of items.values()) {
+    if (item.type !== 'talent' || item.name !== 'The Confessor') continue;
+    if (!/dark[ -]+secret/i.test(item.system.description ?? '')) continue;
+    await item.update({
+      'system.frequency': 'per-case-file',
+      'system.corruptionCost': 2,
+      'system.description':
+        "Spend a quiet moment outside combat listening to one ally share a fear, a failing, or a burden they have been carrying. Both you and the ally heal 1d4 Corruption. Limit: once per target per scene. The same ally may not confess again to receive Corruption healing until at least one scene has passed; partial confessions or trivial admissions don't count.",
+    });
+  }
+}
+
+/**
  * Check if data migration is needed and run pending migrations.
  * Called during the 'ready' hook.
  */
 export async function migrateWorld() {
-  if (!game.user.isGM) return;
+  if (!game.user.isGM || (game.users.activeGM && game.users.activeGM.id !== game.user.id)) return;
 
   const currentVersion = game.settings.get('neon-relic', 'systemMigrationVersion') ?? '0.0.0';
   if (currentVersion === CURRENT_VERSION) return;

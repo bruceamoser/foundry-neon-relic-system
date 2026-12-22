@@ -14,8 +14,17 @@ export class NeonRelicItem extends Item {
   /** Default icon per item type — each type gets a unique system icon. */
   static DEFAULT_ICONS = ITEM_DEFAULT_ICONS;
 
+  /** The retired item subtype remains registered only to load old world data. */
+  static async createDialog(data = {}, createOptions = {}, options = {}, renderOptions = {}) {
+    if (data.type === 'darkSecret') return null;
+    const types = (options.types ?? game.documentTypes.Item).filter(type => type !== 'darkSecret');
+    if (!types.length) return null;
+    return super.createDialog(data, createOptions, { ...options, types }, renderOptions);
+  }
+
   /** @override */
   async _preCreate(data, options, user) {
+    if (data.type === 'darkSecret') return false;
     const defaultIcon = NeonRelicItem.DEFAULT_ICONS[data.type] ?? 'icons/svg/mystery-man.svg';
     // Apply the per-type default icon.
     if (isGenericIcon(data.img)) {
