@@ -197,7 +197,6 @@ export class AgentSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
     context.criticalInjuries = actor.items.filter(i => i.type === 'criticalInjury');
     context.anchor = actor.items.find(i => i.type === 'anchor') ?? null;
-    context.darkSecret = actor.items.find(i => i.type === 'darkSecret') ?? null;
 
     // Corruption stage
     const cv = system.corruption.value;

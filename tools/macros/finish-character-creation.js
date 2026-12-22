@@ -41,7 +41,6 @@
     );
   if (talents < 3) problems.push(`talents ${talents}/3`);
   if (!actor.items.some(i => i.type === 'anchor')) problems.push('no Anchor');
-  if (!actor.items.some(i => i.type === 'darkSecret')) problems.push('no Dark Secret');
   if (overCap.length) problems.push(`skills above the creation cap: ${overCap.join(', ')}`);
 
   console.log('NEON RELIC | creation report', {

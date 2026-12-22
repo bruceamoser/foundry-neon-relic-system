@@ -58,16 +58,12 @@
       {{/if}}
     </div>
 
-    {{! Anchor & Dark Secret }}
+    {{! Anchor }}
     <div class='summary-section'>
-      <h3>{{localize 'NEONRELIC.Wizard.Summary.AnchorSecret'}}</h3>
+      <h3>{{localize 'NEONRELIC.Wizard.Summary.Anchor'}}</h3>
       <dl class='summary-data'>
-        <dt>{{localize 'NEONRELIC.Wizard.AnchorSecret.AnchorLabel'}}</dt>
+        <dt>{{localize 'NEONRELIC.Wizard.Anchor.AnchorLabel'}}</dt>
         <dd>{{#if summaryAnchor}}{{summaryAnchor}}{{else}}{{localize 'NEONRELIC.Wizard.Summary.NotSet'}}{{/if}}</dd>
-        <dt>{{localize 'NEONRELIC.Wizard.AnchorSecret.DarkSecretLabel'}}</dt>
-        <dd>{{#if summaryDarkSecret}}{{summaryDarkSecret}}{{else}}{{localize
-              'NEONRELIC.Wizard.Summary.NotSet'
-            }}{{/if}}</dd>
       </dl>
     </div>
   </div>

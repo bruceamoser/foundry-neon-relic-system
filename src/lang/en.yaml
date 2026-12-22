@@ -15,7 +15,7 @@ TYPES:
     talent: Talent
     criticalInjury: Critical Injury
     anchor: Anchor
-    darkSecret: Dark Secret
+    darkSecret: Archived character note
     upgrade: Upgrade
     location: Location
     informationCard: Information Card
@@ -134,7 +134,7 @@ NEONRELIC:
     talent: Talent
     criticalInjury: Critical Injury
     anchor: Anchor
-    darkSecret: Dark Secret
+    darkSecret: Archived character note
     upgrade: Upgrade
     location: Location
     informationCard: Information Card
@@ -445,13 +445,6 @@ NEONRELIC:
     NoUses: No anchor uses remaining this session.
     Depleted: Anchor depleted
     AlreadyUsed: Anchor already used this session.
-
-  # Dark Secret
-  DarkSecret:
-    XPTrigger: XP Trigger
-    ExposurePenalties: Exposure Penalties
-    StandingLoss: Standing Loss
-    FactionConsequence: Faction Consequence
 
   # Upgrade
   Upgrade:
@@ -1253,7 +1246,7 @@ NEONRELIC:
     Title: Session Debrief — XP Questions
     Q1: Did you participate in the session? (Automatic +1 XP)
     Q2: Did you risk your life for a fellow Covenant member or an innocent civilian?
-    Q3: Did your Dark Secret complicate the mission, or did you heavily interact with your Anchor?
+    Q3: Did you push a roll?
     Q4: Did the team successfully secure or contain an Occult Artifact?
     Q5: Did you learn something new and significant about the supernatural threat or rival factions?
     Survived: Did you survive the case?
@@ -1477,25 +1470,16 @@ NEONRELIC:
       SearchPlaceholder: Search talents...
       NoTalentsAvailable: No talents available for this slot.
 
-    AnchorSecret:
-      Title: Anchor & Dark Secret
-      Description: Choose your anchor and dark secret. These define what keeps you grounded and what haunts you.
+    Anchor:
+      Title: Anchor
+      Description: Choose an Anchor that helps your agent stay grounded.
       AnchorLabel: Anchor
-      DarkSecretLabel: Dark Secret
       RollAnchor: Roll Random Anchor
-      RollDarkSecret: Roll Random Dark Secret
       CustomAnchor: Create Custom Anchor
-      BrowseSecrets: Browse Dark Secrets
-      CustomDarkSecret: Create Custom Secret
-      SelectSecret: Select Dark Secret
       AnchorName: Anchor Name
-      DarkSecretName: Dark Secret Name
-      DarkSecretExists: You already have a dark secret. Remove it first to select a new one.
       AnchorExists: You already have an anchor. Remove it first to roll a new one.
-      DropHint: Or drag a dark secret from the compendium
       AnchorMemory: 'Anchor Memory — a single, vivid sensory moment'
       AnchorRelationship: Anchor Relationship
-      DarkSecretPlaceholder: Select a dark secret from the compendium
 
     Summary:
       Title: Character Summary
@@ -1505,7 +1489,7 @@ NEONRELIC:
       Stats: Attributes & Skills
       Talents: Talents
       Gear: Starting Equipment
-      AnchorSecret: Anchor & Dark Secret
+      Anchor: Anchor
       Biography: Biography
       NotSet: (not set)
       Success: Character creation complete!
@@ -1519,7 +1503,6 @@ NEONRELIC:
       SkillNotSpent: You must spend all skill points.
       TalentsRequired: All three talent slots must be filled.
       AnchorRequired: You must define an anchor.
-      DarkSecretRequired: You must select a dark secret.
 
     Reset:
       Title: Reset Character Creation

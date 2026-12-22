@@ -3,7 +3,7 @@
  * Mirrors the sheet's "Reset Character Creation" action: name, identity fields,
  * attributes and skills go back to defaults and the wizard is re-enabled.
  * Run from the Foundry console (F12) as the GM. ITEMs are not deleted here —
- * remove talents/anchor/dark-secret by hand if you want a clean slate.
+ * remove talents/anchor by hand if you want a clean slate.
  */
 (async () => {
   const actor =

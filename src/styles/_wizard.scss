@@ -640,15 +640,14 @@
     }
   }
 
-  // ── Anchor & Dark Secret ───────────────────────────────
-  .anchorsecret-sections {
+  // ── Anchor ───────────────────────────────
+  .anchor-sections {
     display: flex;
     flex-direction: column;
     gap: $nr-spacing-lg;
   }
 
-  .anchor-section,
-  .darksecret-section {
+  .anchor-section {
     h3 {
       font-size: 14px;
       color: $nr-paper;
@@ -658,8 +657,7 @@
     }
   }
 
-  .anchor-item,
-  .darksecret-item {
+  .anchor-item {
     display: flex;
     align-items: center;
     gap: $nr-spacing-sm;

@@ -1,7 +1,7 @@
 <section class='tab biography {{tab.cssClass}}' data-group='primary' data-tab='biography'>
   {{! Psychological Profile }}
   <div class='section-title red'>{{localize 'NEONRELIC.Agent.PsychProfile'}}</div>
-  <div class='two-col'>
+  <div>
     {{#if anchor}}
       <div class='anchor-box' data-item-id='{{anchor.id}}' data-action='viewItem'>
         <div class='id-label'>{{localize 'NEONRELIC.ItemType.anchor'}} &mdash; {{anchor.name}}</div>
@@ -17,17 +17,6 @@
       </div>
     {{/if}}
 
-    {{#if darkSecret}}
-      <div class='secret-box' data-item-id='{{darkSecret.id}}' data-action='viewItem'>
-        <div class='id-label'>{{localize 'NEONRELIC.ItemType.darkSecret'}} &mdash; {{darkSecret.name}}</div>
-        <div class='secret-trigger'>{{darkSecret.system.xpTrigger}}</div>
-      </div>
-    {{else}}
-      <div class='secret-box secret-box--empty'>
-        <div class='id-label'>{{localize 'NEONRELIC.ItemType.darkSecret'}}</div>
-        <div class='empty-placeholder'>{{localize 'NEONRELIC.NoItems'}}</div>
-      </div>
-    {{/if}}
   </div>
 
   {{! Backstory }}

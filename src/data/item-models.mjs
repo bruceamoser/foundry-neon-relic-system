@@ -323,14 +323,14 @@ export class AnchorDataModel extends foundry.abstract.TypeDataModel {
 }
 
 /* ------------------------------------------ */
-/*  DarkSecretDataModel                       */
+/*  LegacyNoteDataModel                       */
 /* ------------------------------------------ */
 
 /**
- * TypeDataModel for Dark Secret items — hidden pasts that provide XP triggers.
+ * Legacy item schema retained solely to load and archive existing world data.
  * @extends foundry.abstract.TypeDataModel
  */
-export class DarkSecretDataModel extends foundry.abstract.TypeDataModel {
+export class LegacyNoteDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       description: new HTMLField({ blank: true }),

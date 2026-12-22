@@ -136,10 +136,7 @@
           <h3>Step 9: Choose Your Anchor</h3>
           <p>A tangible physical object tied to a core humanizing memory from before the Covenant. Once per session, dedicate a scene to your Anchor — heal <strong>1d4 Corruption</strong>. Roll d66 on the Anchor Table (see Corruption, Fear &amp; Healing chapter) or create your own.</p>
 
-          <h3>Step 10: Choose Your Dark Secret</h3>
-          <p>Something specific from your past that the DA can use as a story hook. XP question: "Did your Dark Secret complicate the mission?" = +1 XP. See Advancement chapter for Division-specific examples.</p>
-
-          <h3>Step 11: Name, Country of Origin, and Biography</h3>
+          <h3>Step 10: Name, Country of Origin, and Biography</h3>
           <p>Choose a name appropriate for the 1980s setting. Record Country of Origin. Write 2–3 sentences of biography.</p>
 
     # ══════════════════════════════════════════════════
@@ -671,7 +668,6 @@
           <h2>Character Death &amp; Continuity</h2>
           <ul>
             <li>Gear returns to Stack. Division Item logged and returned.</li>
-            <li>Dark Secrets may surface posthumously.</li>
             <li>Replacement enters at next Case File with XP = lowest-XP survivor.</li>
             <li>Deceased character's player chooses one legacy effect.</li>
           </ul>
@@ -1130,7 +1126,7 @@
             <tbody>
               <tr><td>1</td><td>Did you participate in the session? <em>(Automatic +1 XP — this is always yes.)</em></td></tr>
               <tr><td>2</td><td>Did you risk your life for a fellow Covenant member or an innocent civilian?</td></tr>
-              <tr><td>3</td><td>Did you interact heavily with your Anchor, or did a personal connection complicate the mission?</td></tr>
+              <tr><td>3</td><td>Did you push a roll?</td></tr>
               <tr><td>4</td><td>Did the team successfully secure or contain an Occult Artifact?</td></tr>
               <tr><td>5</td><td>Did you learn something new and significant about the supernatural threat or rival factions?</td></tr>
             </tbody>
@@ -1145,52 +1141,6 @@
               <tr><td>Purchase a new Talent (per-case-file)</td><td>10 XP</td><td>High-impact talents restricted to once per Case File</td></tr>
             </tbody>
           </table>
-
-          <h2>Dark Secrets</h2>
-          <p>A specific fact from your character's past — something true, hidden, and consequential. Serves as a roleplay device (DA hook) and XP trigger.</p>
-
-          <h3>Faction Consequences</h3>
-          <ul>
-            <li><strong>Exposed to team:</strong> No mechanical consequence. Team decides response.</li>
-            <li><strong>Exposed to Covenant:</strong> Cell loses −1 Standing. If actively aiding rival faction: −3 Standing + CL reduced by 1 for one Case File.</li>
-            <li><strong>Exposed to rival faction:</strong> Faction gains leverage. DA may present a task from the faction once per arc.</li>
-          </ul>
-
-          <h3>Wayfinder Dark Secret Examples</h3>
-          <ul>
-            <li><strong>The Fabricated Report</strong> — You submitted false field analysis burying evidence of a civilian casualty.</li>
-            <li><strong>The Missing Informant</strong> — Your cultivated informant disappeared. You didn't report them missing.</li>
-            <li><strong>Unauthorized Correspondence</strong> — You've been communicating with a researcher through channels that shouldn't exist.</li>
-            <li><strong>The Siphoned Archive</strong> — You copied a restricted Codex section and hid the transcription.</li>
-            <li><strong>The Wrong Conclusion</strong> — Your analysis caused the team to release a contained artifact.</li>
-          </ul>
-
-          <h3>Recovery Dark Secret Examples</h3>
-          <ul>
-            <li><strong>The One You Left</strong> — You left someone behind who could have survived with ten more minutes.</li>
-            <li><strong>The Side Deal</strong> — You traded Covenant assets for artifact cooperation.</li>
-            <li><strong>The Competing Employer</strong> — A pre-Covenant intelligence firm still thinks you're theirs.</li>
-            <li><strong>The Planted Evidence</strong> — You framed an innocent to close a civilian case.</li>
-            <li><strong>The Kept Artifact</strong> — You have a secondary artifact in a box in your apartment.</li>
-          </ul>
-
-          <h3>Keep Dark Secret Examples</h3>
-          <ul>
-            <li><strong>The Unauthorized Transfer</strong> — You moved an artifact without clearance; three junior staff were affected.</li>
-            <li><strong>The Suppressed Incident</strong> — A civilian consultant witnessed a brief containment failure you suppressed.</li>
-            <li><strong>The Loyalty Debt</strong> — You owe someone in the Vantablack Compact.</li>
-            <li><strong>The Copyist</strong> — You maintain an unauthorized personal archive of containment protocols.</li>
-            <li><strong>The Broken Warden</strong> — A trainee you supervised is institutionalized under a false name.</li>
-          </ul>
-
-          <h3>Stack Dark Secret Examples</h3>
-          <ul>
-            <li><strong>The Off-Books Supply Chain</strong> — Unauthorized procurement network with questionable suppliers.</li>
-            <li><strong>The Substitution</strong> — You substituted mission-critical equipment and falsified the manifest.</li>
-            <li><strong>The Blackmail File</strong> — You photographed a compromising document about a senior Covenant official.</li>
-            <li><strong>The Freelance Job</strong> — Contract work using Covenant resources, possibly overlapping with service.</li>
-            <li><strong>The Faulty Log</strong> — Inventory inconsistency that may implicate you.</li>
-          </ul>
 
     # ══════════════════════════════════════════════════
     # CHAPTER 15: CASE FILES

@@ -695,12 +695,15 @@
     talentType: division
     division: keep
     subUnit: ''
-    corruptionCost: 0
+    frequency: per-case-file
+    corruptionCost: 2
     hasHealingTag: true
     description: >-
-      Spend a quiet moment outside combat listening to one ally share their
-      Dark Secret or confess a fear. Both you and the ally heal 1d4
-      Corruption. Limit: once per target per scene.
+      Spend a quiet moment outside combat listening to one ally share a fear,
+      a failing, or a burden they have been carrying. Both you and the ally
+      heal 1d4 Corruption. Limit: once per target per scene. The same ally
+      may not confess again to receive Corruption healing until at least one
+      scene has passed; partial confessions or trivial admissions don't count.
     effect: Both you and ally heal 1d4 Corruption from confession.
 
 # ══════════════════════════════════════════════
