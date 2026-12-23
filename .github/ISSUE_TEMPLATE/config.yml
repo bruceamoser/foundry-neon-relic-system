@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and community discussion
+    url: https://github.com/bruceamoser/foundry-neon-relic-system/discussions
+    about: Ask for help or discuss the beta with other players.

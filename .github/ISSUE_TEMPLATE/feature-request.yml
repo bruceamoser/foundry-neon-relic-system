@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement to the Neon Relic Foundry VTT system.
+title: '[Feature] '
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the task during play or preparation that you want to improve.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change
+      description: Explain how you would like the system to work.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include examples from play or screenshots if helpful.
