@@ -31,4 +31,4 @@ Make changes in `src/` and `static/`. The build generates `dist/`, including com
 - Test the changed behavior in Foundry when it affects gameplay or sheets. Describe what you verified and include screenshots for visual changes.
 - Open a pull request from your fork against `main`. Link the related issue and describe what changed and how you tested it.
 
-Maintainers will review community pull requests before merging them.
+All changes to `main` go through pull requests. Bruce Moser (`@bruceamoser`) is the current code owner and reviews community contributions.
