@@ -1,0 +1,42 @@
+name: Bug report
+description: Report something that is broken in the Neon Relic Foundry VTT system.
+title: '[Bug] '
+labels: [bug]
+body:
+  - type: input
+    id: system-version
+    attributes:
+      label: Neon Relic system version
+      placeholder: e.g. 0.12.2
+    validations:
+      required: true
+  - type: input
+    id: foundry-version
+    attributes:
+      label: Foundry VTT version and build
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain what you did and which sheet, item, or feature was involved.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Include relevant console errors, screenshots, or active modules. Remove personal data and private assignment material.
